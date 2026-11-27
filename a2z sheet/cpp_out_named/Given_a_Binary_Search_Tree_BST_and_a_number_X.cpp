@@ -27,4 +27,33 @@
 
 // ---- write your solution below ----
 
+/*
+Definition for Node
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+*/
 
+int findCeil(struct Node* root, int x) {
+    // your code here
+    int ceil = -1;
+
+    while (root != NULL)
+    {
+        if (root->data == x)
+            return root->data;
+
+        if (root->data > x)
+        {
+            ceil = root->data;
+            root = root->left;
+        } else
+        {
+            root = root->right;
+        }
+    }
+    
+    return ceil;
+}

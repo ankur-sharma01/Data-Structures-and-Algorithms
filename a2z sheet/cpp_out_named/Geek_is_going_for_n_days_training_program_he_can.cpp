@@ -32,8 +32,8 @@ public:
         int prev_1 = mat[0][1];
         int prev_2 = mat[0][2];
 
-        Day 0 points: [Running: 8, Fighting: 7, Learning: 1]
-        Day 1 points: [Running: 9, Fighting: 2, Learning: 1]
+        // Day 0 points: [Running: 8, Fighting: 7, Learning: 1]
+        // Day 1 points: [Running: 9, Fighting: 2, Learning: 1]
 
         for (int i = 1; i < n; i++)
         {
