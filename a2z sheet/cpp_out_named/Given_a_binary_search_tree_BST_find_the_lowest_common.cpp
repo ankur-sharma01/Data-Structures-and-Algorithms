@@ -15,4 +15,34 @@
 
 // ---- write your solution below ----
 
+class Solution {
+public:
+    void fun(TreeNode* curr, TreeNode* left, TreeNode* right, TreeNode*& ans) {
+        if (curr == nullptr) return;
 
+        if (curr->val < left->val)
+        {
+            fun(curr->right, left, right, ans);
+        } else if (curr->val > right->val)
+        {
+            fun(curr->left, left, right, ans);
+        } else
+        {
+            ans = curr;
+            return;
+        }
+    }
+
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        TreeNode* ans = nullptr;
+        if (p->val < q->val)
+        {
+            fun(root, p, q, ans);
+        } else
+        {
+            fun(root, q, p, ans);
+        }
+
+        return ans;
+    }
+};

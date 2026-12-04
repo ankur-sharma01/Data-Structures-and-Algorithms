@@ -11,4 +11,17 @@
 
 // ---- write your solution below ----
 
+int findFloor(TreeNode* root, int x) {
+    if (root == nullptr) return -1;
+    int ans = 0;
+    if (root->val > x)
+    {
+        root = root->left;
+    } else
+    {
+        ans = root->val;
+        root = root->right;
+    }
 
+    return ans;
+}
