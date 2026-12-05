@@ -33,4 +33,97 @@
 
 // ---- write your solution below ----
 
+class Solution {
+public:
+    TreeNode* findParentandTarget(TreeNode* root, int target, unordered_map<TreeNode*, TreeNode*>& parent) {
+        TreeNode* targetNode = nullptr;
+        parent[node] = nullptr;
 
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while (!q.empty()) {
+            TreeNode* curr = q.front();
+            q.pop();
+
+            if (curr->val == target)
+                targetNode = curr;
+
+            if (curr->left != nullptr)
+            {
+                parent[curr->left] = curr;
+                q.push(curr->left);
+            }
+            
+            if (curr->right != nullptr)
+            {
+                parent[curr->right] = curr;
+                q.push(curr->right);
+            }
+        }
+        
+        return targetNode;
+    }
+    
+    int burnTimeFromTarget(TreeNode* targetNode, unordered_map<TreeNode*, TreeNode*>& parent) {
+        if (targetNode == nullptr) return 0;
+        
+        unordered_set<TreeNode*> vis;
+        queue<TreeNode*> q;
+        
+        vis.insert(targetNode);
+        q.push(targetNode);
+        
+        int time = 0;
+        
+        while (!q.empty())
+        {
+            int levelSize = q.size();
+            bool spread = false;
+            
+            for (int i = 0; i < levelSize; i++)
+            {
+                TreeNode* curr = q.front();
+                q.pop();
+                // left:
+                if (curr->left != nullptr && vis.find(curr->left) == vis.end())
+                {
+                    vis.insert(curr->left);
+                    q.push(curr->left);
+                    spread = true;
+                }
+                // right:
+                if (curr->right != nullptr && vis.find(curr->right) == vis.end())
+                {
+                    vis.insert(curr->right);
+                    q.push(curr->right);
+                    spread = true;
+                }
+                // parent:
+                TreeNode* p = parent[curr];
+                if (p != nullptr && vis.find(p) == vis.end())
+                {
+                    vis.insert(p);
+                    q.push(p);
+                    spread = true;
+                }
+            }
+            
+            if (spread = true)
+                time++;
+        }
+        
+        return time;
+    }
+
+    int  minTime(TreeNode* root, int target) {
+        if (root == nullptr) return 0;
+
+        unordered_map<TreeNode*, TreeNode*> parent;
+        TreeNode* targetNode = findParentandTarget(root, target, parent);
+
+        if (targetNode == nullptr) return 0;
+
+        return burnTimeFromTarget(targetNode, parent);
+    }
+};
