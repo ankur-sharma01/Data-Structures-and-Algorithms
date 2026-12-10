@@ -8,4 +8,39 @@
 
 // ---- write your solution below ----
 
+class Solution {
+public:
+    vector<int> preorderTraversal(TreeNode* root) {
+        vector<int> res;
+        TreeNode* curr = root;
 
+        while (curr != nullptr)
+        {
+            if (curr->left == nullptr)
+            {
+                res.push_back(curr->val);
+                curr = curr->right;
+            } else
+            {
+                TreeNode* pred = curr->left;
+                while (pred->right != nullptr && pred->right != curr)
+                {
+                    pred = pred->right;
+                }
+
+                if (pred->right == nullptr)
+                {
+                    res.push_back(curr->val); // different from inorder, we used have this line in the else block for inorder.
+                    pred->right = curr;
+                    curr = curr->left;
+                } else
+                {
+                    pred->right = nullptr;
+                    curr = curr->right;
+                }
+            }
+        }
+        
+        return res;
+    }
+};

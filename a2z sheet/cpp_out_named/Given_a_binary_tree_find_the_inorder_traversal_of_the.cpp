@@ -8,4 +8,36 @@
 
 // ---- write your solution below ----
 
+// MORRIS TRAVERSAL:
+vector<int> morrisInorder(TreeNode* root) {
+    vector<int> res;
+    TreeNode* curr = root;
 
+    while (curr != nullptr)
+    {
+        if (curr->left == nullptr)
+        {
+            res.push_back(curr->val);
+            curr = curr->right;
+        } else
+        {
+            TreeNode* pred = curr->left;
+            while (pred->right != nullptr && pred->right != curr)
+            {
+                pred = pred->right;
+            }
+
+            if (pred->right == nullptr)
+            {
+                pred->right = curr;
+                curr = curr->left;
+            } else
+            {
+                pred->right = nullptr;
+                res.push_back(curr->data);
+                curr = curr->right;
+            }
+        }
+    }
+    return res;
+}

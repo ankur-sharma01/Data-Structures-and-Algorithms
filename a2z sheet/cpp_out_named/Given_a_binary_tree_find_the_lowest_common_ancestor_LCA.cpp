@@ -15,4 +15,30 @@
 
 // ---- write your solution below ----
 
+class Solution {
+public:
+    int fun(TreeNode* root, TreeNode* p, TreeNode* q, TreeNode* ans) {
+        // score calculation:
+        if (root == nullptr)
+            return 0;
 
+        int left = fun(root->left, p, q, ans);
+        int right = fun(root->right, p, q, ans);
+
+        int self = 0;
+        if (root->val == p || root->val == q)
+            self = 1;
+
+        int total = left + self + right;
+        if (total == 2 && ans == nullptr)
+            ans = root;
+
+        return total;
+    }
+
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        TreeNode* ans = nullptr;
+        fun(root, p, q, ans);
+        return ans;
+    }
+};

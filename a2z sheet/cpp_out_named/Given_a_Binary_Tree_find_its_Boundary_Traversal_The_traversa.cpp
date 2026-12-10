@@ -13,4 +13,76 @@
 
 // ---- write your solution below ----
 
+class Solution {
+public:
+    bool isLeaf(TreeNode* Node) {
+        return node != nullptr && node->left == nullptr && node->right == nullptr;
+    }
 
+    void addLeftBoundary(TreeNode* curr, vector<int>& res) {
+        while (curr != nullptr)
+        {
+            if (!isLeaf(curr))
+                res.push_back(curr->val);
+
+            if (curr->left != nullptr)
+            {
+                curr = curr->left;
+            } else
+            {
+                curr = curr->right;
+            }
+        }
+    }
+
+    void addLeaves(TreeNode* node, vector<int>& res) {
+        if (node == nullptr) return;
+
+        if (isLeaf(node))
+        {
+            res.push_back(node->val);
+            return;
+        }
+        // we need to just pass the left and right subtree leaves too.
+        addLeaves(node->left, res);
+        addLeaves(node->right, res);
+    }
+
+    void addRightBoundary(TreeNode* curr, vector<int>& res) {
+        // we need to have everything anti-clockwise i.e. we need temp to store and reverse add it to res:
+        vector<int> temp;
+        while (curr != nullptr)
+        {
+            if (!isLeaf(curr))
+            {
+                temp.push_back(curr->val);
+            }
+            if (curr->right != nullptr)
+            {
+                curr = curr->right;
+            } else
+            {
+                curr = curr->left;
+            }
+        }
+
+        for (int i = temp.size()-1; i >= 0; i--)
+        {
+            res.push_back(temp[i]);
+        }
+    }
+
+    vector<int> boundaryTraversal(TreeNode* root) {
+        vector<int> res;
+        if (root == nullptr) return res;
+
+        if (!isLeaf(root))
+            res.push_back(root->val);
+
+        addLeftBoundary(root->left, res);
+        addLeaves(root, res);
+        addRightBoundary(root->right, res);
+
+        return res;
+    }
+};
